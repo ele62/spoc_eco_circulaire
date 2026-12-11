@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Du besoin à l’usage</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+  <script src="activite/immeuble.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="cache">
+
+<!-- ================= Intro du chapitre + questions de Berny (une seule fois) ================= -->
+<dialog class="pop_mascotte pop_discussion" id="pop_mascotte" aria-labelledby="pop_mascotte_texte" data-sans-fermer autofocus>
+  <canvas class="mascotte_riv" data-entree width="500" height="500" aria-hidden="true"></canvas>
+  <div class="discussion_fil" aria-live="polite">
+
+    <div class="etape_discussion">
+      <p class="pop_mascotte_texte" id="pop_mascotte_texte">Bienvenue dans ce nouveau chapitre&#8239;! Avant de commencer, j’ai une petite question pour toi…</p>
+      <button type="button" class="bouton_suite" data-etape-suivante>allons-y&#8239;!</button>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Tu as sûrement un téléphone sur toi en ce moment. Et celui d’avant, tu l’avais gardé combien de temps&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="C’est très courant&#8239;: chez les 15-29 ans, beaucoup ont un téléphone de moins de deux ans. Pourtant, il aurait pu fonctionner bien plus longtemps. Alors, qu’est-ce qui pousse à changer&#8239;?">Moins de 2 ans</button>
+        <button type="button" class="choix_discussion" data-reponse="Pile dans la moyenne française&#8239;! Pourtant, la plupart des téléphones fonctionnent encore quand on les remplace. Alors, pourquoi en changer&#8239;?">Entre 2 et 3 ans</button>
+        <button type="button" class="choix_discussion" data-reponse="Tu fais mieux que la moyenne&#8239;! Était-ce un choix, ou il a simplement tenu bon&#8239;?">Plus de 3 ans</button>
+        <button type="button" class="choix_discussion" data-reponse="Ton téléphone actuel a donc déjà une belle carrière&#8239;! Garde cette question en tête&#8239;: combien de temps un objet reste-t-il vraiment entre nos mains&#8239;?" data-sauter="1">Je n’en ai jamais changé</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Et qu’est-il devenu&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="Ah, le fameux tiroir… En France, il y a en moyenne 1,8&nbsp;écran inutilisé par foyer. Tu vas bientôt rencontrer Inès, qui a exactement le même tiroir que toi.">Il dort dans un tiroir</button>
+        <button type="button" class="choix_discussion" data-reponse="Il a donc une deuxième vie ailleurs. C’est la fin de son usage chez toi, pas la fin de l’objet.">Je l’ai donné ou revendu</button>
+        <button type="button" class="choix_discussion" data-reponse="Ses matériaux pourront être récupérés. Mais avant d’en arriver là, aurait-il pu servir à quelqu’un d’autre&#8239;?">Je l’ai déposé dans un point de collecte</button>
+        <button type="button" class="choix_discussion" data-reponse="Ça arrive&#8239;! Ce que devient un objet après nous fait aussi partie de son histoire.">Cassé, perdu, je ne sais plus</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Un achat, ça prend cinq minutes. L’usage, lui, peut durer des années… ou pas. C’est ce parcours qu’on va suivre, du besoin jusqu’à ce que devient l’objet.</p>
+      <button type="button" class="bouton_suite" data-fermer-pop>c’est parti&#8239;!</button>
+    </div>
+
+  </div>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+
+  <!-- Berny : rappel au bout de 2 minutes si les six fiches n'ont pas toutes été ouvertes -->
+  <aside class="rappel_fin rappel_rencontrer" id="berny_rencontrer" hidden>
+    <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+    <p role="status">Clique sur chaque personne pour faire sa connaissance&#8239;: <span class="reste_personnes">il en reste quelques-unes</span> avant de passer à la suite&#8239;!</p>
+  </aside>
+
+<main id="contenu_gauche">
+
+  <!-- ================= 1. L'IMMEUBLE ET LES SIX PERSONNES ================= -->
+  <section class="partie_activite" id="scene_immeuble">
+
+    <p data-haut>Voici six personnes qui te suivront tout au long de ce chapitre. Chacune fait face à une situation différente.</p>
+
+    <p class="consigne">Survole chaque personne pour découvrir sa situation, puis clique dessus pour faire connaissance.</p>
+
+    <div class="immeuble" data-centrer>
+      <!-- le dessin est animé : chaque personne est un groupe .zone[data-persona] dans le SVG.
+           les boutons ci-dessous se placent tout seuls sous leur personne (script/immeuble.js) -->
+      <img class="immeuble_dessin" src="../dessin/chap_5/I/immeuble_anime.svg" alt="">
+      <button type="button" class="persona" data-zone="camille" data-capture="#fiche_camille" aria-label="Camille, 21&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;Il me faut un manteau chaud avant mon stage.&nbsp;»</span>
+        <span class="nom_persona">Camille</span>
+      </button>
+      <button type="button" class="persona" data-zone="malik" data-capture="#fiche_malik" aria-label="Malik, 36&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;Mes enfants grandissent plus vite que leurs vêtements ne s’usent.&nbsp;»</span>
+        <span class="nom_persona">Malik</span>
+      </button>
+      <button type="button" class="persona" data-zone="odette" data-capture="#fiche_odette" aria-label="Odette, 71&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;Mon lave-linge est en panne.&nbsp;»</span>
+        <span class="nom_persona">Odette</span>
+      </button>
+      <button type="button" class="persona" data-zone="ines" data-capture="#fiche_ines" aria-label="Inès, 29&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;J’ai choisi un smartphone reconditionné.&nbsp;»</span>
+        <span class="nom_persona">Inès</span>
+      </button>
+      <button type="button" class="persona" data-zone="bastien" data-capture="#fiche_bastien" aria-label="Bastien, 47&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;La ressourcerie est à 35&nbsp;km.&nbsp;»</span>
+        <span class="nom_persona">Bastien</span>
+      </button>
+      <button type="button" class="persona" data-zone="lucas" data-capture="#fiche_lucas" aria-label="Lucas, 17&nbsp;ans&nbsp;: faire connaissance">
+        <span class="survol_persona">«&nbsp;Je chine mes vêtements sur des applis.&nbsp;»</span>
+        <span class="nom_persona">Lucas</span>
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+<!-- ================= Fiches des six personnes ================= -->
+<dialog class="fenetre_capture fiche_persona" id="fiche_camille" aria-labelledby="titre_camille">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/camille/camille_musique.svg" alt="">
+    <div>
+      <h3 id="titre_camille">Camille, 21&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong>       <p><strong>Sa situation&nbsp;:</strong> Camille commence un stage dans dix jours, et son vieux manteau ne protège plus du froid pendant les trajets. Avec un petit budget, l’objectif est clair&#8239;: comparer les solutions et trouver vite, sans se tromper.</p>
+      <p class="question_persona">«&nbsp;Comment avoir chaud cet hiver sans me ruiner&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="fiche_malik" aria-labelledby="titre_malik">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/malik/malik_jongle.svg" alt="">
+    <div>
+      <h3 id="titre_malik">Malik, 36&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong> Les enfants de Malik grandissent plus vite que leurs affaires ne s’usent. Une bonne partie de leurs vêtements et de leur matériel est achetée d’occasion, et ce qui ne sert plus est revendu en ligne. Entre les annonces, les photos et les colis, cela lui prend beaucoup de temps.</p>
+      <p class="question_persona">«&nbsp;Tout ce travail, est-ce que ça vaut le coup&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="fiche_odette" aria-labelledby="titre_odette">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/odette/odette_plante.svg" alt="">
+    <div>
+      <h3 id="titre_odette">Odette, 71&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong> Odette prend soin de ses appareils et n’aime pas jeter ce qui peut encore servir. Ce matin, son lave-linge de huit ans est tombé en panne. Reste à savoir à qui s’adresser, et combien de temps il faudra s’en passer.</p>
+      <p class="question_persona">«&nbsp;Le faire réparer ou le remplacer&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="fiche_ines" aria-labelledby="titre_ines">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/ines/ines_ordi.svg" alt="">
+    <div>
+      <h3 id="titre_ines">Inès, 29&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong> Inès utilise son téléphone toute la journée, pour son travail comme pour sa vie quotidienne. Pour le remplacer, son choix s’est porté pour la première fois sur un modèle reconditionné, bien moins cher que le neuf, et ce choix lui plaît beaucoup.</p>
+      <p class="question_persona">«&nbsp;J’ai fait le bon choix… non&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="fiche_bastien" aria-labelledby="titre_bastien">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/bastien/bastien.svg" alt="">
+    <div>
+      <h3 id="titre_bastien">Bastien, 47&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong> Bastien répare presque tout par ses propres moyens, et aimerait acheter davantage d’occasion et donner une seconde vie à certains objets. Mais près de chez lui, les solutions sont rares, et chaque démarche demande un long trajet en voiture.</p>
+      <p class="question_persona">«&nbsp;Comment faire autrement quand tout est si loin&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="fiche_lucas" aria-labelledby="titre_lucas">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <!-- DESSIN À CRÉER : camille, tête et buste, immobile -->
+    <img class="portrait_persona" src="../dessin/chap_5/lucas/lucas_baguette.svg" alt="">
+    <div>
+      <h3 id="titre_lucas">Lucas, 17&nbsp;ans</h3>
+      <p><strong>Sa situation&nbsp;:</strong> Lucas vient de toucher sa première rémunération d’apprenti. Il repère sur les réseaux sociaux des sneakers et des sweats qu’il achète d’occasion, à petit prix, sur des applications. Pour lui, l’occasion n’a que des avantages&#8239;: c’est moins cher, et on peut toujours revendre plus tard.</p>
+      <p class="question_persona">«&nbsp;Acheter d’occasion, c’est forcément bien, non&#8239;?&nbsp;»</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ================= Berny revient quand les 6 fiches ont été ouvertes ================= -->
+<dialog class="pop_mascotte pop_berny" id="berny_six_personnes" data-apres-tous=".persona" aria-labelledby="berny_six_texte">
+  <canvas class="mascotte_riv" data-moment="bravo" width="500" height="500" aria-hidden="true"></canvas>
+  <div class="pop_mascotte_contenu">
+    <p id="berny_six_texte">Tu connais maintenant les six personnes&#8239;! Tu les retrouveras tout au long du chapitre, dans les exemples et les activités. Avec elles, on va chercher à répondre à 3 grandes questions&#8239;:</p>
+    <ol>
+      <li>Comment utilise-t-on réellement les objets&#8239;?</li>
+      <li>Qu’est-ce qui freine les pratiques circulaires&#8239;?</li>
+      <li>Pourquoi ces pratiques ne réduisent-elles pas toujours les impacts&#8239;?</li>
+    </ol>
+    <button type="button" class="bouton_suite" data-fermer-pop data-aller-suite>c’est parti&#8239;!</button>
+  </div>
+</dialog>
+
+</body>
+</html>
