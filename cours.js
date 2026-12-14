@@ -62,7 +62,7 @@ const COURS = {
   
       titre: 'usages, résistances<br>et paradoxes de la transition',
       fiches: '#',
-            jusqua: 'chap_5/chap5_I_7.html',   
+            jusqua: 'chap_5/chap5_II_4.html',   
       parties: [
         // I.
         { section: "Du besoin à l'usage", nom: "Le parcours de consommation", duree: '15 min',
