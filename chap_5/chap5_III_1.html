@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De l’intention à la pratique</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../">
+
+<!-- ================= Intro de la partie III + questions de Berny (une seule fois) ================= -->
+<dialog class="pop_mascotte pop_discussion" id="pop_mascotte" aria-labelledby="pop_mascotte_texte" data-sans-fermer autofocus>
+  <canvas class="mascotte_riv" data-entree width="500" height="500" aria-hidden="true"></canvas>
+  <div class="discussion_fil" aria-live="polite">
+
+    <div class="etape_discussion">
+      <p class="pop_mascotte_texte" id="pop_mascotte_texte">T’es-tu déjà promis d’acheter d’occasion… avant d’acheter neuf&#8239;? Avant de commencer, une petite question…</p>
+      <button type="button" class="bouton_suite" data-etape-suivante>allons-y&#8239;!</button>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">As-tu déjà eu l’intention de faire réparer, d’acheter d’occasion ou de revendre quelque chose… sans finalement le faire&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="Ça arrive souvent&#8239;!">oui, plusieurs fois</button>
+        <button type="button" class="choix_discussion" data-reponse="Ça arrive souvent&#8239;!">oui, une fois</button>
+        <button type="button" class="choix_discussion" data-reponse="Tant mieux&#8239;! Tu vas quand même rencontrer quelqu’un à qui c’est arrivé." data-sauter="1">non, jamais</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Qu’est-ce qui t’en a empêché&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="Noté. Garde ta réponse en tête&#8239;: elle a un nom, et on va la retrouver dans cette partie.">le prix</button>
+        <button type="button" class="choix_discussion" data-reponse="Noté. Garde ta réponse en tête&#8239;: elle a un nom, et on va la retrouver dans cette partie.">le manque de temps, ou c’était trop loin</button>
+        <button type="button" class="choix_discussion" data-reponse="Noté. Garde ta réponse en tête&#8239;: elle a un nom, et on va la retrouver dans cette partie.">je ne savais pas où aller, ni comment comparer</button>
+        <button type="button" class="choix_discussion" data-reponse="Noté. Garde ta réponse en tête&#8239;: elle a un nom, et on va la retrouver dans cette partie.">ce que les autres en penseraient</button>
+        <button type="button" class="choix_discussion" data-reponse="Noté. Garde ta réponse en tête&#8239;: elle a un nom, et on va la retrouver dans cette partie.">la peur que ça ne marche pas, ou d’une déception</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <button type="button" class="bouton_suite" data-fermer-pop>c’est parti&#8239;!</button>
+    </div>
+
+  </div>
+</dialog>
+
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <!-- ================= 1. DE L’INTENTION À LA PRATIQUE ================= -->
+  <div class="petit_titre">1. De l’intention à la pratique</div>
+
+  <!-- ---------- Rappel : le lave-linge d’Odette ---------- -->
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Le lave-linge d’Odette tombe en panne. Odette veut le faire réparer, mais le seul réparateur de la ville ne peut passer que dans trois semaines.</p>
+        <p><strong>Une semaine plus tard, Odette achète un lave-linge neuf.</strong></p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/odette/machine_a_laver_anime.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="txt_labeur ecart_avant_grand">
+    <p>On appelle cela un <strong>écart entre intention et comportement</strong>. Pour le comprendre, il faut regarder ce qui forme l’intention, puis ce qui permet, ou non, de passer à l’acte.</p>
+  </div>
+
+
+  <!-- ---------- Schéma interactif : de l’intention au comportement ---------- -->
+  <div class="txt_labeur ecart_avant_grand" id="titre_schema">
+    <p><span class="pastille_titre">De l’intention au comportement</span></p>
+    <p>Ce schéma s’inspire de la <strong>théorie du comportement planifié</strong> d’Ajzen (1991). Le contrôle perçu contribue à former l’intention&#8239;; lorsqu’il reflète bien les possibilités réelles, il aide aussi à prédire le comportement.</p>
+    <p>Le schéma montre une idée essentielle&nbsp;: <strong>une intention favorable ne suffit pas.</strong> Si l’offre, le temps ou l’argent manquent, le comportement change, même quand la motivation reste intacte.</p>
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> Ajzen, I. (1991). The theory of planned behavior. Organizational Behavior and Human Decision Processes, 50(2)</span>
+    <p class="italic ecart_avant">Clique sur les mots du schéma pour découvrir leur définition.</p>
+  </div>
+
+  <!-- étape 1 : les mots s’ouvrent en définition ; étape 2 : « voir le cas d’Odette » fait apparaître les bulles orange, reliées par un trait -->
+  <figure class="schema_ajzen" id="schema_ajzen" data-schema-relie aria-label="De l’intention au comportement">
+    <svg class="schema_traits" aria-hidden="true">
+      <defs>
+        <marker id="pointe_ajzen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--trait)"/>
+        </marker>
+      </defs>
+      <path class="fleche" data-de="#cercle_ajzen" data-vers="#n_intention" marker-end="url(#pointe_ajzen)"/>
+      <path class="fleche" data-de="#n_intention" data-vers="#n_comportement" marker-end="url(#pointe_ajzen)"/>
+      <path class="fleche" data-de="#n_controle_effectif" data-vers="#n_comportement" marker-end="url(#pointe_ajzen)"/>
+      <path class="lien" data-de="#n_attitude" data-vers="#b_attitude" pathLength="1" style="--delai: 0s"/>
+      <path class="lien" data-de="#n_norme" data-vers="#b_norme" pathLength="1" style="--delai: 0.15s"/>
+      <path class="lien" data-de="#n_controle_percu" data-vers="#b_controle_percu" pathLength="1" style="--delai: 0.3s"/>
+      <path class="lien" data-de="#n_intention" data-vers="#b_intention" pathLength="1" style="--delai: 0.45s"/>
+      <path class="lien" data-de="#n_comportement" data-vers="#b_comportement" pathLength="1" style="--delai: 0.6s"/>
+      <path class="lien" data-de="#n_controle_effectif" data-vers="#b_controle_effectif" pathLength="1" style="--delai: 0.75s"/>
+    </svg>
+
+    <div class="ajzen_cercle" id="cercle_ajzen">
+      <button type="button" class="noeud_ajzen" id="n_attitude" data-revele="#def_attitude" data-revele-pop data-revele-delai="600">attitude</button>
+      <button type="button" class="noeud_ajzen" id="n_norme" data-revele="#def_norme" data-revele-pop data-revele-delai="600">norme subjective</button>
+      <button type="button" class="noeud_ajzen" id="n_controle_percu" data-revele="#def_controle_percu" data-revele-pop data-revele-delai="600">contrôle perçu</button>
+    </div>
+    <button type="button" class="noeud_ajzen ajzen_intention" id="n_intention" data-revele="#def_intention" data-revele-pop data-revele-delai="600">intention</button>
+    <span class="noeud_ajzen noeud_fixe ajzen_comportement" id="n_comportement">comportement observé</span>
+    <button type="button" class="noeud_ajzen ajzen_effectif" id="n_controle_effectif" data-revele="#def_controle_effectif" data-revele-pop data-revele-delai="600">contrôle effectif</button>
+
+    <!-- le cas d’Odette, autour du schéma -->
+    <p class="bulle_odette bo_attitude" id="b_attitude" style="--delai: 0s">Il peut encore servir (cognitif), le jeter serait dommage (affectif), mieux vaut le réparer (conatif).</p>
+    <p class="bulle_odette bo_norme" id="b_norme" style="--delai: 0.15s">Ses enfants approuveraient la réparation.</p>
+    <p class="bulle_odette bo_controle_percu" id="b_controle_percu" style="--delai: 0.3s">Un rendez-vous dans la semaine lui semble possible.</p>
+    <p class="bulle_odette bo_intention" id="b_intention" style="--delai: 0.45s">«&nbsp;Je compte faire réparer mon lave-linge cette semaine.&nbsp;»</p>
+    <p class="bulle_odette bo_comportement" id="b_comportement" style="--delai: 0.6s">Une semaine plus tard, un lave-linge neuf est acheté.</p>
+    <p class="bulle_odette bo_controle_effectif" id="b_controle_effectif" style="--delai: 0.75s">Le réparateur ne peut passer que dans trois semaines.</p>
+
+    <figcaption class="span_source">De l’intention au comportement. Adaptation simplifiée d’Ajzen (1991).</figcaption>
+  </figure>
+
+  <div class="conteneur_bouton_deplier" data-visible-avec="#def_attitude #def_norme #def_controle_percu #def_intention #def_controle_effectif" hidden>
+    <button type="button" class="bouton_deplier" data-deplier="#schema_ajzen" data-texte-replier="masquer le cas d’Odette" aria-expanded="false">voir le cas d’Odette</button>
+  </div>
+
+  <!-- définitions (textes de la prof) : elles s’ouvrent en pop-up, puis s’écrivent ici -->
+  <div class="txt_labeur definitions_ajzen">
+    <div class="def_ajzen" id="def_attitude" hidden>
+      <div class="contenu_gras definition"><strong>L’attitude</strong> est l’évaluation favorable ou défavorable d’un comportement. Elle a trois dimensions&nbsp;: cognitive (ce que je crois), affective (ce que je ressens) et conative (ce que j’ai tendance à faire). Dans la théorie d’Ajzen, elle se distingue de l’intention, qui porte sur une action précise.</div>
+    </div>
+    <div class="def_ajzen" id="def_norme" hidden>
+      <p><strong>La norme subjective</strong> est la pression sociale perçue.</p>
+    </div>
+    <div class="def_ajzen" id="def_controle_percu" hidden>
+      <div class="contenu_gras definition"><strong>Le contrôle comportemental perçu</strong> est le degré auquel la personne se croit capable de réaliser l’action, compte tenu des obstacles et des moyens qu’elle anticipe. Il explique pourquoi une personne se sent, ou non, capable d’adopter un comportement circulaire.</div>
+    </div>
+    <div class="def_ajzen" id="def_intention" hidden>
+      <p><strong>L’intention</strong> est le projet d’accomplir une action précise.</p>
+    </div>
+    <div class="def_ajzen" id="def_controle_effectif" hidden>
+      <p><strong>Le contrôle effectif</strong> désigne les moyens dont la personne dispose réellement&nbsp;: temps, argent, offre disponible, délais. Le passage à l’acte en dépend aussi&nbsp;: l’intention ne suffit pas.</p>
+    </div>
+  </div>
+
+
+  <!-- ---------- Pour aller plus loin : la théorie d’Ajzen ---------- -->
+  <div class="savais ecart_avant_grand">
+    <button type="button" class="savais_bouton" aria-expanded="false" aria-controls="savais_ajzen">
+      <span class="savais_plus" aria-hidden="true"></span>
+      <span class="savais_titre">pour aller plus loin</span>
+    </button>
+    <div class="savais_contenu" id="savais_ajzen" hidden>
+      <p>Dans la théorie du comportement planifié d’Ajzen (1991), trois éléments forment ensemble l’intention&nbsp;: l’attitude, le contrôle perçu et la norme subjective, c’est-à-dire la pression sociale perçue. L’intention est le projet d’accomplir une action précise&nbsp;: «&nbsp;Je compte faire réparer mon lave-linge cette semaine.&nbsp;»</p>
+    </div>
+  </div>
+
+
+  <!-- ================= a) LES HABITUDES ================= -->
+  <div class="txt_labeur ecart_avant_tres_grand">
+    <p><span class="pastille_titre">Les habitudes</span></p>
+  </div>
+
+  <div class="contenu_gras definition"><strong>Une habitude</strong> est une tendance acquise par répétition à agir de façon relativement automatique en présence d’indices familiers.
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> Wood, W. et Rünger, D. (2016). Psychology of Habit. Annual Review of Psychology, 67</span>
+  </div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>À chaque changement de téléphone, Inès va directement sur le site de la marque. Le reconditionné ne lui vient même pas à l’esprit.</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/ines/ines_ordi.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="savais ecart_avant_grand">
+    <button type="button" class="savais_bouton" aria-expanded="false" aria-controls="savais_habitudes">
+      <span class="savais_plus" aria-hidden="true"></span>
+      <span class="savais_titre">pour aller plus loin</span>
+    </button>
+    <div class="savais_contenu" id="savais_habitudes" hidden>
+      <p>Une habitude résiste bien à l’information&nbsp;: on peut savoir qu’une option est meilleure et continuer comme avant.</p>
+      <p>En revanche, les <strong>moments de rupture</strong> (déménagement, nouvel emploi, naissance, départ à la retraite) défont les routines. Ce sont de bons moments pour adopter une nouvelle pratique (Wood et Rünger, 2016).</p>
+      <p>C’est d’ailleurs à la naissance de son enfant que Malik a découvert l’occasion.</p>
+    </div>
+  </div>
+
+
+  <!-- ================= b) LA DISSONANCE COGNITIVE ================= -->
+  <div class="txt_labeur ecart_avant_tres_grand">
+    <p><span class="pastille_titre">La dissonance cognitive</span></p>
+  </div>
+
+  <div class="contenu_gras definition"><strong>La dissonance cognitive</strong> est un inconfort psychologique qui peut naître d’une incohérence perçue entre des croyances, des valeurs ou un comportement. Pour réduire cet inconfort, on peut changer de comportement à l’avenir, ou se trouver une justification.
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> Festinger, L. (1957). A Theory of Cognitive Dissonance. Stanford University Press</span>
+  </div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Après avoir acheté neuf, Odette confie&nbsp;: «&nbsp;Ça me contrarie d’avoir acheté neuf. Je pensais vraiment que cette machine pouvait encore servir. Avec trois semaines d’attente, je ne voyais pas comment faire.&nbsp;»</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/odette/odette_lessive_contrariee.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="txt_labeur ecart_avant_grand">
+    <p>Attention&nbsp;: un achat seul ne permet pas d’inférer une dissonance. Il faut des indices d’incohérence perçue et d’inconfort, exprimés par la personne.</p>
+  </div>
+
+  <dialog class="pop_revele" id="pop_revele" aria-label="définition">
+    <button type="button" class="fermer_modal" aria-label="fermer"></button>
+    <div class="pop_revele_contenu"></div>
+  </dialog>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

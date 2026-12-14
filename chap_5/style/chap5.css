@@ -988,6 +988,348 @@
   margin: 6px 0;
 }
 
+
+/* ---------- Point clé : cartes à retourner (II_1) ---------- */
+/* <div class="cartes_retournables" data-montrer="#bulle"> > button.carte_retournable > .carte_faces > .carte_recto + .carte_verso */
+.cartes_retournables {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin: 30px 0 0 10%;
+}
+
+.carte_retournable {
+  flex: 1 1 0;
+  max-width: 300px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  perspective: 1000px;
+  height: 290px;            /* même hauteur fixe pour toutes les cartes */
+}
+
+.carte_faces {
+  display: grid;
+    height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
+
+.carte_retournable.retournee .carte_faces {
+  transform: rotateY(180deg);
+}
+
+.carte_recto,
+.carte_verso {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--fond_carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  font-size: .9rem;
+  line-height: 1.35em;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: background .25s ease;
+}
+
+.carte_verso {
+  transform: rotateY(180deg);
+}
+
+.carte_retournable:hover .carte_recto {
+  background: var(--bleu_clair);
+}
+
+.carte_recto > :is(img, .dessin) {
+  height: 140px;
+  width: auto;
+}
+
+.carte_texte {
+  display: block;
+}
+
+.carte_retourner {
+  font-size: .78rem;
+  font-style: italic;
+}
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.verdict_pastille {
+  padding: 5px 14px;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+}
+
+.verdict.oui .verdict_pastille { background: var(--vert); }
+.verdict.non .verdict_pastille { background: var(--orange_pale); }
+
+.verdict .carte_texte {
+  font-size: .82rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte_faces { transition: none; }
+}
+
+@media (max-width: 700px) {
+  .cartes_retournables {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+  }
+}
+
+
+
+
+
+
+/* ---------- Tableau des manières d'acheter d'occasion (II_2) ---------- */
+.bloc_exemple.exemple_tableau {
+  margin-left: 12px;
+}
+
+.exemple_tableau > p {
+  margin: 0 0 10px;
+}
+
+.tableau_occasion {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  overflow: hidden;
+  background:  var(--fond);
+  font-size: .85rem;
+  line-height: 1.35em;
+}
+
+.tableau_occasion :is(th, td) {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: normal;
+  border-bottom: 1px solid var(--trait);
+}
+
+.tableau_occasion :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--trait);
+}
+
+.tableau_occasion tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tableau_occasion thead th {
+  font-family: var(--titre);
+}
+
+.tableau_occasion tbody th {
+  font-weight: bold;
+}
+
+.cas_tableau {
+  width: 24%;
+  text-align: center !important;
+}
+
+.cas_tableau > :is(img, .dessin) {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 4px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .tableau_occasion { font-size: .78rem; }
+  .tableau_occasion :is(th, td) { padding: 8px; }
+}
+
+
+
+
+
+
+
+/* ---------- Activité C : grille à glisser-déposer « circulaire × achats » (II_3) ---------- */
+.classement.grille_pratiques {
+  display: block;
+  width: 100%;
+  margin-bottom: 60px;
+}
+
+.grille_cases {
+  display: grid;
+  grid-template-columns: 110px repeat(3, 1fr);
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* traits intérieurs de la grille */
+.grille_cases > * {
+  border-right: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+}
+.grille_cases > :nth-child(4n) { border-right: 0; }
+.grille_cases > :nth-last-child(-n + 4) { border-bottom: 0; }
+
+.gp_entete,
+.gp_ligne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  font-family: var(--titre);
+  font-size: .85rem;
+  line-height: 1.2em;
+  text-align: center;
+}
+
+.grille_pratiques .gp_case {
+  min-height: 170px;
+  padding: 10px;
+  background: var(--fond);
+  transition: background .2s ease;
+}
+
+.grille_pratiques .gp_case.survol {
+  background: var(--bleu_clair);
+}
+
+.grille_pratiques .gp_case .depot {
+  height: 100%;
+  min-height: 150px;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+}
+
+/* les situations à placer : 2 colonnes, à droite */
+.grille_pratiques .reserve {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  gap: 14px 12px;
+  align-items: start;
+}
+
+/* une situation : le dessin de l'objet en grand, au-dessus de sa boîte texte */
+.grille_pratiques .carte_pratique {
+  width: 150px;
+  padding: 0;
+  gap: 6px;
+}
+
+.grille_pratiques .carte_pratique > :is(img, .dessin) {
+  width: 90px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.grille_pratiques .carte_pratique > span,
+.grille_pratiques .reserve .carte_pratique > span {
+  position: static;
+  margin: 0;
+  padding: 6px 8px;
+  font-size: .75rem;
+  line-height: 1.25em;
+  text-align: left;
+  white-space: normal;
+  background: var(--fond_carte);
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  transform: none;
+  opacity: 1;
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.grille_pratiques .carte_pratique:is(:hover, :focus-visible, .en_main, .choisie) > span {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.grille_pratiques .carte_pratique.choisie,
+.grille_pratiques .carte_pratique[aria-pressed="true"] {
+  border: 0;
+}
+
+.grille_pratiques.corrige .carte_pratique:hover > span {
+  transform: none;
+  box-shadow: none;
+}
+
+.classement.grille_pratiques.corrige .carte_pratique > span {
+  color: var(--couleur_texte);
+}
+
+/* Berny remonte au-dessus du bouton « passer à la suite » pendant la correction */
+body:has(.qcm_pied:not([hidden])) #berny_correction {
+  bottom: calc(var(--hauteur_bandeau_bas) + 85px);
+}
+
+/* Berny de la correction : bulle plus large, phrases sur plusieurs paragraphes */
+#berny_correction {
+  max-width: min(540px, 90vw);
+  align-items: center;
+}
+
+#berny_correction p {
+  margin: 0 0 8px;
+}
+
+#berny_correction p:last-child {
+  margin-bottom: 0;
+}
+
+/* les situations à placer n'apparaissent qu'une fois la partie en place
+   (pendant l'animation d'apparition, la colonne fixe se placerait d'abord au centre) */
+.grille_pratiques .reserve {
+  animation: arrivee_reserve .4s ease .65s both;
+}
+
+@keyframes arrivee_reserve {
+  from { opacity: 0; translate: 20px 0; }
+}
+
+
+
+#synthese .conclusion_activite {
+  margin-bottom: 60px;
+}
+
+@media (max-width: 700px) {
+  .grille_cases { grid-template-columns: 70px repeat(3, 1fr); }
+  .grille_pratiques .reserve { grid-template-columns: repeat(2, 120px); }
+  .grille_pratiques .carte_pratique { width: 120px; }
+}
+
+
+
+
+
 /* ---------- Téléphone ---------- */
 
 @media (max-width: 700px) {
@@ -1098,4 +1440,351 @@
     position: static;
     translate: none;
   }
+}
+
+
+
+
+/* ---------- Schéma d'Ajzen : de l'intention au comportement (III_1) ---------- */
+/* étape 1 : capsules cliquables (définitions) ; étape 2 : bulles orange avec le cas d'Odette (.deplie),
+   reliées à leur mot par un trait. Flèches et traits sont dessinés par initSchemasRelies (script.js). */
+.schema_ajzen {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 210px 60px auto 60px auto;
+  grid-template-areas:
+    ".       b_att    .  b_int  .  b_comp"
+    "b_norme cercle   .  inter  .  comp"
+    ".       b_percu  .  b_eff  b_eff  eff"
+    "legende legende  legende legende legende legende";
+  align-items: center;
+  justify-items: center;
+  row-gap: 34px;
+  width: max-content;
+  margin: 30px 0 0;
+}
+
+/* traits et flèches, sous les éléments */
+.schema_traits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.schema_traits > path {
+  fill: none;
+  stroke: var(--trait);
+  stroke-width: 1;
+}
+
+/* pointe des flèches (noire) */
+.schema_traits marker path {
+  fill: var(--trait);
+  stroke: none;
+}
+
+/* les traits des bulles se dessinent depuis le mot, puis la bulle sort au bout */
+.schema_traits .lien {
+  display: none;
+}
+
+.schema_ajzen.deplie .schema_traits .lien {
+  display: inline;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trace_lien .35s ease var(--delai, 0s) forwards;
+}
+
+@keyframes trace_lien {
+  to { stroke-dashoffset: 0; }
+}
+
+.schema_ajzen > :not(svg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* attitude (en haut), norme subjective, contrôle perçu (en bas), dans un rond */
+.ajzen_cercle {
+  grid-area: cercle;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+}
+
+.noeud_ajzen {
+  padding: 7px 16px;
+  font: inherit;
+  font-size: .85rem;
+  line-height: 1.2em;
+  color: inherit;
+  white-space: nowrap;
+  background: var(--fond_carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.noeud_ajzen:not(.noeud_fixe):hover,
+.noeud_ajzen:not(.noeud_fixe):focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+/* un mot déjà découvert */
+.noeud_ajzen.revele {
+  background: var(--rose);
+}
+
+/* le comportement observé n'a pas de définition : fond gris, non cliquable */
+.noeud_fixe {
+  cursor: default;
+  background: color-mix(in srgb, var(--trait_doux) 25%, var(--fond));
+}
+
+.ajzen_intention    { grid-area: inter; }
+.ajzen_comportement { grid-area: comp; }
+.ajzen_effectif     { grid-area: eff; }
+
+.schema_ajzen figcaption {
+  grid-area: legende;
+  justify-self: start;
+  margin-top: -10px;
+}
+
+/* bulles orange : le cas d'Odette */
+.bulle_odette {
+  display: none;
+  max-width: 170px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: .76rem;
+  line-height: 1.3em;
+  background: var(--orange_pale);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+}
+
+/* chaque bulle grandit depuis le côté où arrive son trait */
+.bo_attitude          { grid-area: b_att; max-width: 230px; transform-origin: bottom center; }
+.bo_norme             { grid-area: b_norme; justify-self: start; transform-origin: right center; }
+.bo_controle_percu    { grid-area: b_percu; transform-origin: top center; }
+.bo_intention         { grid-area: b_int; transform-origin: bottom center; }
+.bo_comportement      { grid-area: b_comp; transform-origin: bottom center; }
+.bo_controle_effectif { grid-area: b_eff; justify-self: end; transform-origin: right center; }
+
+.schema_ajzen.deplie .bulle_odette {
+  display: block;
+  animation: sortie_bulle .35s cubic-bezier(.3, 1.4, .5, 1) calc(var(--delai, 0s) + .3s) both;
+}
+
+@keyframes sortie_bulle {
+  from { opacity: 0; scale: .2; }
+}
+
+/* le bouton « voir le cas d'Odette » : fond orange, il apparaît quand tous les mots sont découverts */
+.schema_ajzen + .conteneur_bouton_deplier {
+  margin: 20px 0 10px;
+}
+
+.schema_ajzen + .conteneur_bouton_deplier .bouton_deplier {
+  background: var(--orange_pale);
+}
+
+/* définitions écrites sous le schéma, une fois découvertes (en rose : celles du cours, en texte : les autres) */
+.definitions_ajzen .def_ajzen p {
+  margin: 0 0 12px;
+}
+
+.definitions_ajzen .def_ajzen .definition {
+  margin-left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schema_ajzen.deplie .schema_traits .lien,
+  .schema_ajzen.deplie .bulle_odette { animation: none; stroke-dashoffset: 0; }
+}
+
+@media (max-width: 700px) {
+  .schema_ajzen {
+    width: auto;
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+  .schema_ajzen > * { grid-area: auto !important; }
+}
+
+
+
+
+/* ---------- Activité D : surligner en trois couleurs (III_2) ---------- */
+/* on surligne vraiment : on sélectionne le texte à la souris ; tout passage touché prend la couleur du surligneur */
+.surlignage {
+  --c_intention: var(--vert_citron);
+  --c_percu: var(--violet);
+  --c_obstacle: var(--orange);
+  margin-top: 30px;
+}
+
+.surligneurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+/* un surligneur : une capsule avec sa couleur */
+.surligneur {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: .85rem;
+  color: inherit;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.surligneur::before {
+  content: "";
+  width: 18px;
+  height: 10px;
+  border: 1px solid var(--trait);
+  border-radius: 2px;
+  background: var(--c);
+  rotate: -8deg;
+}
+
+.surligneur[data-couleur="intention"] { --c: var(--c_intention); }
+.surligneur[data-couleur="percu"]     { --c: var(--c_percu); }
+.surligneur[data-couleur="obstacle"]  { --c: var(--c_obstacle); }
+
+.surligneur:hover,
+.surligneur[aria-pressed="true"] {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.surligneur[aria-pressed="true"] {
+  background: var(--c);
+}
+
+/* le texte à surligner */
+.texte_surligner {
+  max-width: 680px;
+  padding: 22px 26px;
+  font-size: 1rem;
+  line-height: 2.1em;
+  background: var(--fond_carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  cursor: text;
+}
+
+/* pendant la sélection, la souris laisse déjà la couleur du surligneur */
+.texte_surligner[data-outil="intention"] ::selection { background: var(--c_intention); }
+.texte_surligner[data-outil="percu"] ::selection     { background: var(--c_percu); }
+.texte_surligner[data-outil="obstacle"] ::selection  { background: var(--c_obstacle); }
+
+/* un passage surligné : trait de feutre, un peu plus bas que le haut des lettres */
+.segment {
+  --c: transparent;
+  padding: 0 2px;
+  background: linear-gradient(to bottom, transparent 18%, var(--c) 18%, var(--c) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: --c .2s ease;
+}
+
+.segment[data-couleur="intention"] { --c: var(--c_intention); }
+.segment[data-couleur="percu"]     { --c: var(--c_percu); }
+.segment[data-couleur="obstacle"]  { --c: var(--c_obstacle); }
+
+.segment:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* après vérification : bonnes couleurs affichées, erreurs soulignées en rouge */
+.surlignage.corrige .texte_surligner {
+  cursor: default;
+}
+
+.surlignage.corrige .segment.faux {
+  text-decoration: underline wavy var(--rouge);
+  text-underline-offset: 5px;
+}
+
+/* correction du surlignage : bilan + étiquette rouge après chaque passage mal surligné */
+.surlignage_bilan {
+  max-width: 680px;
+  margin: 14px 0 0;
+  font-weight: bold;
+  font-size: .9rem;
+}
+
+.etiquette_correction {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 0 9px;
+  font-size: .72rem;
+  line-height: 1.7em;
+  color: var(--blanc);
+  white-space: nowrap;
+  vertical-align: 1px;
+  background: var(--rouge);
+  border-radius: var(--arrondi_pilule);
+  animation: apparition_douce .4s ease both;
+}
+
+
+.surlignage_corrige {
+  max-width: 680px;
+  margin-top: 24px;
+  font-size: .9rem;
+  line-height: 1.4em;
+}
+
+.surlignage_corrige p {
+  margin: 0 0 10px;
+}
+
+.pastille_couleur {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 10px;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  font-size: .8rem;
+}
+
+.pastille_couleur.intention { background: var(--c_intention); }
+.pastille_couleur.percu     { background: var(--c_percu); }
+.pastille_couleur.obstacle  { background: var(--c_obstacle); }
+
+/* les deux questions à choix, en capsules */
+.association.association_seule {
+  gap: 50px;
+  margin-top: 20px;
+}
+
+.association_seule .choix_capsules {
+  flex-direction: column;
+  align-items: flex-start;
 }

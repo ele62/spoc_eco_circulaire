@@ -4424,16 +4424,25 @@ dialog.berny_intro {
     display var(--duree_apparition, .3s) allow-discrete,
     overlay var(--duree_apparition, .3s) allow-discrete;
 }
-dialog.berny_intro[open] {
-  display: flex !important;
+/* la mise en page reste la même pendant le fondu de fermeture (sinon la boîte se réorganise en disparaissant) */
+dialog.berny_intro {
   flex-direction: row;
   align-items: center;
   gap: 0;
 }
+dialog.berny_intro[open] {
+  display: flex !important;
+}
 dialog.berny_intro.berny_intro_large {
   width: var(--berny_intro_large) !important;
+  gap: 1.25rem;
 }
-dialog.berny_intro.berny_intro_large[open] { gap: 1.25rem; }
+
+/* discussion avec Berny : Berny plus petit, boîte plus large pour les réponses */
+dialog.berny_intro.pop_discussion {
+  --berny_intro_taille: min(190px, 60vw);
+  --berny_intro_large: min(760px, 94vw);
+}
 dialog.berny_intro.berny_intro_fini {
   height: fit-content !important;
   min-height: calc(var(--berny_intro_hauteur) + 2 * var(--berny_intro_marge) + 2px) !important;
@@ -4535,4 +4544,209 @@ dialog.berny_intro_fini .pop_mascotte_texte {
 
 .qcm.corrige .qcm_bloc.a_revoir:not(.lu) .correction_depliable:not(.ouverte) {
   background: var(--rose);
+}
+
+
+/* ---------- Pour aller plus loin : bouton rond + qui agrandit la boîte ---------- */
+/* <div class="savais"> > button.savais_bouton[aria-controls] (.savais_plus + .savais_titre) + .savais_contenu[hidden] */
+.savais {
+  box-sizing: border-box;
+  display: table;               /* fermée : la boîte prend la largeur de son titre… */
+  max-width: 100%;
+  margin-left: 12px;
+  padding: 7px 16px 7px 7px;
+  border: 1px solid var(--trait);
+  border-radius: 22px;
+  background: var(--vert_bleu);
+  font-size: .9rem;
+  line-height: 1.35em;
+  transition: border-radius .45s ease;
+}
+
+.savais.ouvert {
+  display: block;               /* … ouverte : toute la largeur */
+  padding: 7px 22px 18px 7px;
+  border-radius: var(--arrondi_boite);
+}
+
+.savais_bouton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.savais_plus {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+  background: var(--blanc);
+  transition: rotate .45s ease, background .2s ease;
+}
+
+/* le + dessiné en deux traits : il tourne en × à l'ouverture */
+.savais_plus::before,
+.savais_plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--trait);
+  translate: -50% -50%;
+}
+
+.savais_plus::after {
+  rotate: 90deg;
+}
+
+.savais_bouton:hover .savais_plus {
+  background: var(--vert);
+}
+
+.savais.ouvert .savais_plus {
+  rotate: 45deg;
+}
+
+.savais_titre {
+  font-family: var(--titre);
+}
+
+.savais_contenu {
+  padding: 10px 0 0 34px;
+  transition: opacity .3s ease;
+}
+
+.savais_contenu p {
+  margin: 0 0 8px;
+}
+
+.savais_contenu .liste_etoiles {
+  margin: 0 0 8px;
+}
+
+/* ---------- Graphique à options : des boutons font varier les barres ---------- */
+/* <div class="graphe_bascule" data-actif="a"> > .gb_options > button.gb_option[data-option]
+   + .gb_zone > .gb_colonne > .gb_barre[data-a][data-b] (hauteurs en %) + .gb_nom + .gb_info[data-option] (phrase au survol) */
+.graphe_bascule {
+  margin-top: 25px;
+  font-size: .85rem;
+}
+
+.gb_options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gb_option {
+  padding: 6px 14px;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  background: var(--blanc);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.gb_option:hover {
+  background: var(--rouge);
+}
+
+.gb_option[aria-pressed="true"] {
+  background: var(--orange);
+}
+
+.gb_zone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 30px;
+  height: 230px;
+  margin-top: 90px;             /* place pour les phrases au survol */
+  padding: 0 20px;
+  border-bottom: 1px solid var(--trait);
+}
+
+.gb_colonne {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  outline-offset: 4px;
+}
+
+.gb_barre {
+  position: relative;
+  display: block;
+  height: var(--hauteur, 0%);
+  background: var(--orange);
+  border: 1px solid var(--trait);
+  border-bottom: 0;
+  transition: height .6s cubic-bezier(.4, 0, .2, 1), background .2s ease;
+}
+
+.gb_colonne:is(:hover, :focus-visible) .gb_barre {
+  background: var(--rouge);
+}
+
+.gb_nom {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 110px;
+  translate: -50% 0;
+  text-align: center;
+  line-height: 1.2em;
+}
+
+/* phrase au survol, au-dessus de la barre */
+.gb_info {
+  position: absolute;
+  bottom: calc(var(--hauteur, 0%) + 12px);
+  left: 50%;
+  z-index: 3;
+  width: 220px;
+  padding: 8px 12px;
+  background: var(--fond_carte);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  font-size: .8rem;
+  line-height: 1.3em;
+  opacity: 0;
+  translate: -50% 6px;
+  pointer-events: none;
+  transition: opacity .25s ease, translate .25s ease;
+}
+
+.gb_colonne:is(:hover, :focus-visible) .gb_info {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.gb_consigne {
+  margin: 50px 0 4px;
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb_barre, .gb_info, .savais_plus { transition: none; }
+}
+
+/* dessin retourné horizontalement (pour qu'un personnage regarde vers le centre) */
+.miroir {
+  scale: -1 1;
 }

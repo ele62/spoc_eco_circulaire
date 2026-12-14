@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quatre notions pour analyser une pratique</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="cache">
+
+<!-- ================= Intro de la partie II + questions de Berny (une seule fois) ================= -->
+<dialog class="pop_mascotte pop_discussion" id="pop_mascotte" aria-labelledby="pop_mascotte_texte" data-sans-fermer autofocus>
+  <canvas class="mascotte_riv" data-entree width="500" height="500" aria-hidden="true"></canvas>
+  <div class="discussion_fil" aria-live="polite">
+
+    <div class="etape_discussion">
+      <p class="pop_mascotte_texte" id="pop_mascotte_texte">Acheter d’occasion, est-ce forcément consommer moins&#8239;? <br>Avant d’y répondre, j’ai deux petites questions pour toi…</p>
+      <button type="button" class="bouton_suite" data-etape-suivante>allons-y&#8239;!</button>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Pense à la dernière chose que tu as achetée d’occasion. Pourquoi as-tu choisi la seconde main&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="C’est la raison la plus fréquente. Et payer moins n’empêche pas d’avoir un effet positif sur l’environnement.">c’était moins cher</button>
+        <button type="button" class="choix_discussion" data-reponse="Le plaisir de la trouvaille compte aussi. Ce n’est pas qu’une question d’argent.">j’aime chiner, trouver une pièce originale</button>
+        <button type="button" class="choix_discussion" data-reponse="Une bonne intention. Reste à voir ce que cet achat a vraiment changé.">pour l’environnement</button>
+        <button type="button" class="choix_discussion" data-reponse="Une façon de prendre ses distances avec le commerce habituel. Beaucoup de gens font ce choix&#8239;!">je préfère éviter les circuits de vente classiques</button>
+        <button type="button" class="choix_discussion" data-reponse="C’est le cas de beaucoup de gens. Garde en tête ce qui t’en empêche, on en parlera dans la partie III&#8239;!" data-sauter="1">je n’achète jamais d’occasion</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Et sans cette offre d’occasion, qu’aurais-tu fait&#8239;?</p>
+      <div class="choix_discussion_liste">
+        <button type="button" class="choix_discussion" data-reponse="Ton achat d’occasion a donc remplacé un achat neuf. C’est justement ce qu’on espère d’une pratique circulaire.">j’aurais acheté la même chose neuve</button>
+        <button type="button" class="choix_discussion" data-reponse="Ton achat est donc venu en plus. Il a fait circuler un objet… mais tu as acheté davantage. Circulaire, oui. Sobre&#8239;? Pas forcément.">je n’aurais rien acheté</button>
+        <button type="button" class="choix_discussion" data-reponse="C’est souvent difficile à dire après coup. Et pourtant, c’est la question qui compte le plus.">je ne sais pas</button>
+      </div>
+    </div>
+
+    <div class="etape_discussion" hidden>
+      <p class="bulle_berny">Responsable, durable, circulaire, sobre… on va démêler tout ça&#8239;!</p>
+      <button type="button" class="bouton_suite" data-fermer-pop>c’est parti&#8239;!</button>
+    </div>
+
+  </div>
+</dialog>
+
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <!-- ================= 1. QUATRE NOTIONS POUR ANALYSER UNE PRATIQUE ================= -->
+  <div class="petit_titre">1. Quatre notions pour analyser une pratique</div>
+
+  <div class="txt_labeur">
+    <p>Responsable, durable, circulaire, sobre&#8239;: ces quatre notions se ressemblent, mais elles ne disent pas la même chose. <strong>Une même pratique peut relever de l’une sans relever de l’autre.</strong></p>
+  </div>
+
+
+  <!-- ---------- Consommation responsable ---------- -->
+  <div class="contenu_gras definition ecart_avant"><strong>La consommation responsable</strong> est une manière de s’informer et d’arbitrer en tenant compte des conséquences environnementales et sociales de ses choix. C’est la définition de travail retenue dans ce chapitre.</div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Avant l’achat d'une téléphone, Inès compare le prix et la garantie, mais aussi la <strong>réparabilité</strong> des modèles et la possibilité de changer la batterie.</p>
+        <p>Le choix tient ainsi compte du temps pendant lequel l’appareil pourra servir avant d’être remplacé.</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/ines/ines_configure.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ---------- Consommation durable ---------- -->
+  <div class="contenu_gras definition ecart_avant_tres_grand"><strong>La consommation durable</strong> répond aux besoins et contribue à la qualité de vie en limitant l’utilisation des ressources, les déchets et la pollution sur l’ensemble du cycle de vie, tout en préservant la capacité des générations futures à satisfaire leurs besoins.
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> Programme des Nations unies pour l’environnement (PNUE)</span>
+  </div>
+
+  <div class="txt_labeur">
+    <p>Attention&#8239;: le mot «&nbsp;durable&nbsp;» désigne aussi la <strong>solidité</strong> d’un produit. La robustesse peut améliorer le bilan, si elle prolonge l’usage.</p>
+  </div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>La robustesse du lave-linge d’Odette peut améliorer le bilan, si elle prolonge son usage.</p>
+        <p>Pour comparer réparation et remplacement, il faut aussi tenir compte de la consommation d’eau et d’énergie pendant l’utilisation.</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/odette/machine_a_laver_anime.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ---------- Consommation circulaire ---------- -->
+  <div class="contenu_gras definition ecart_avant_tres_grand"><strong>La consommation circulaire</strong> regroupe les pratiques qui prolongent l’usage des produits ou permettent de récupérer leurs matériaux, notamment par le partage, l’entretien, la réparation, le réemploi et le recyclage.
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> <a class="source" href="https://www.europarl.europa.eu/topics/en/article/20151201STO05603/circular-economy-definition-importance-and-benefits">Parlement européen, «&nbsp;Circular economy: definition, importance and benefits&nbsp;»</a></span>
+  </div>
+
+  <div class="txt_labeur">
+    <p>Trois termes à ne pas confondre&nbsp;:</p>
+    <ul class="liste_etoiles">
+      <li><span class="etoile"></span> <strong>le réemploi</strong>&nbsp;: des produits qui ne sont pas des déchets sont utilisés de nouveau pour leur usage initial,</li>
+      <li><span class="etoile"></span> <strong>la réutilisation</strong>&nbsp;: une nouvelle utilisation, après le passage au statut de déchet,</li>
+      <li><span class="etoile"></span> <strong>le recyclage</strong>&nbsp;: des déchets sont retraités en matières ou en substances.</li>
+    </ul>
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> Code de l’environnement</span>
+  </div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Malik revend les vêtements devenus trop petits&#8239;: c’est du <strong>réemploi</strong>.</p>
+        <p>Les vêtements abîmés partent dans un point de collecte. Ils y sont triés, puis orientés selon leur état et la filière.</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/malik/vetement_bebe.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ---------- Sobriété ---------- -->
+  <div class="contenu_gras definition ecart_avant_tres_grand"><strong>La sobriété</strong> regroupe les pratiques et les modes d’organisation qui réduisent la demande de biens ou de ressources, tout en répondant aux besoins.</div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Bastien emprunte une perceuse à l’outilthèque de la mairie pour un week-end, au lieu d’en acheter une.</p>
+      </div>
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_5/bastien/perceuse_partagee.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= POINT CLÉ : CIRCULAIRE NE VEUT PAS DIRE SOBRE ================= -->
+
+  <div class="txt_labeur ecart_avant_grand" id="point_cle">
+    <p><span class="pastille_titre">Point clé&#8239;: circulaire ne veut pas dire sobre</span></p>
+    <p>Une pratique peut prolonger l’usage des objets… tout en faisant acheter davantage.</p>
+    <p class="italic">Pour chaque cas, demande-toi&#8239;: est-ce circulaire&#8239;? Est-ce sobre&#8239;? Puis clique sur la carte pour la retourner.</p>
+  </div>
+
+  <div class="cartes_retournables" data-montrer="#berny_point_cle">
+
+    <button type="button" class="carte_retournable">
+      <span class="carte_faces">
+        <span class="carte_recto">
+          <img src="../dessin/chap_5/camille/camille_porte.svg" alt="">
+          <span class="carte_texte">Camille fait réparer son manteau <br>et renonce à l’achat envisagé.</span>
+        </span>
+        <span class="carte_verso">
+          <span class="verdict oui">
+            <span class="verdict_pastille">circulaire&#8239;: <strong>oui</strong></span>
+            <span class="carte_texte">L’usage du manteau est prolongé.</span>
+          </span>
+          <span class="verdict oui">
+            <span class="verdict_pastille">sobre&#8239;: <strong>oui</strong></span>
+            <span class="carte_texte">Un achat est évité.</span>
+          </span>
+        </span>
+      </span>
+    </button>
+
+    <button type="button" class="carte_retournable">
+      <span class="carte_faces">
+        <span class="carte_recto">
+          <img src="../dessin/chap_5/camille/camille_manteau.svg" alt="">
+          <span class="carte_texte">Camille a besoin d’un manteau <br>et en achète deux d’occasion.</span>
+        </span>
+        <span class="carte_verso">
+          <span class="verdict oui">
+            <span class="verdict_pastille">circulaire&#8239;: <strong>oui</strong></span>
+            <span class="carte_texte">C’est du réemploi&#8239;: les manteaux servent de nouveau.</span>
+          </span>
+          <span class="verdict non">
+            <span class="verdict_pastille">sobre&#8239;: <strong>non</strong></span>
+            <span class="carte_texte">Un manteau de plus que prévu a été acheté.</span>
+          </span>
+        </span>
+      </span>
+    </button>
+
+  </div>
+
+  <aside class="rappel_fin" id="berny_point_cle" role="status" hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Pour savoir si une pratique est sobre, demande-toi ce qui se serait passé sans elle&#8239;!</p>
+  </aside>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

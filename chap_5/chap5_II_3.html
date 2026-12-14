@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activité : classer des pratiques</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d’accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Circulaire, sobre… <br>A toi de classer ces pratiques&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Activité&#8239;: classer des pratiques</div>
+
+  <div class="txt_labeur">
+    <p>Pour chaque situation, compare ce qui se passe avec ce que la personne aurait fait autrement.</p>
+  </div>
+
+  <p class="consigne">Fais glisser chaque situation dans la case qui convient&#8239;: la pratique est-elle circulaire ou non&#8239;? Entraîne-t-elle moins, autant ou plus d’achats que prévu&#8239;?</p>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= GRILLE À GLISSER-DÉPOSER ================= -->
+  <div class="partie_activite cache" id="partie_1" data-centrer>
+
+    <div class="classement grille_pratiques"
+         data-correction="deplacer"
+         data-correction-erreurs
+         data-bulle-correction="#berny_correction"
+         data-texte-correction="correction"
+         data-texte-suite="passer à la suite"
+         data-suite-cible="#synthese"
+         data-progression-debut="10"
+         data-progression-placement="90">
+
+      <!-- les situations à placer (colonne fixe à droite) -->
+      <div class="depot reserve">
+        <div class="carte carte_pratique" data-niveau="circ_moins" data-scenario="malik">
+          <img src="../dessin/chap_5/malik/manteau_enfant.svg" alt="">
+          <span>Malik fait recoudre la fermeture éclair du manteau de son enfant au lieu de lui en racheter un.</span>
+        </div>
+        <div class="carte carte_pratique" data-niveau="non_plus" data-scenario="bastien">
+          <img src="../dessin/chap_5/bastien/perceuse.svg" alt="">
+          <span>Bastien achète une deuxième perceuse neuve en promotion, alors que la sienne fonctionne.</span>
+        </div>
+        <div class="carte carte_pratique" data-niveau="circ_autant" data-scenario="camille">
+          <!-- DESSIN À CRÉER : un vélo d’occasion avec une étiquette de prix -->
+          <img src="../dessin/chap_3/I/4/velo.svg" alt="">
+          <span>Camille achète un vélo d’occasion plutôt qu’un neuf pour aller à son stage.</span>
+        </div>
+        <div class="carte carte_pratique" data-niveau="non_moins" data-scenario="lucas">
+          <!-- DESSIN À CRÉER : une box de vêtements barrée ou refermée -->
+          <img src="../dessin/chap_3/I/4/chemise.svg" alt="">
+          <span>Lucas renonce à s’abonner à une box mensuelle de vêtements neufs.</span>
+        </div>
+        <div class="carte carte_pratique" data-niveau="circ_plus" data-scenario="odette">
+          <!-- DESSIN À CRÉER : cinq vases de brocante -->
+          <img src="../dessin/chap_3/II/2/lampe.svg" alt="">
+          <span>Odette trouve 2 lampes à 1&nbsp;€ à la brocante du quartier et les achète toutes, sans en chercher.</span>
+        </div>
+      </div>
+
+      <!-- la grille : 2 lignes (circulaire ou non) × 3 colonnes (moins, autant, plus d’achats) -->
+      <div class="grille_cases">
+        <span class="gp_coin"></span>
+        <span class="gp_entete">moins d’achats que prévu</span>
+        <span class="gp_entete">autant d’achats</span>
+        <span class="gp_entete">plus d’achats que prévu</span>
+
+        <span class="gp_ligne">circulaire</span>
+        <div class="niveau gp_case"><div class="depot" data-niveau="circ_moins" data-nom="circulaire, moins d’achats"></div></div>
+        <div class="niveau gp_case"><div class="depot" data-niveau="circ_autant" data-nom="circulaire, autant d’achats"></div></div>
+        <div class="niveau gp_case"><div class="depot" data-niveau="circ_plus" data-nom="circulaire, plus d’achats"></div></div>
+
+        <span class="gp_ligne">non circulaire</span>
+        <div class="niveau gp_case"><div class="depot" data-niveau="non_moins" data-nom="non circulaire, moins d’achats"></div></div>
+        <div class="niveau gp_case"><div class="depot" data-niveau="non_autant" data-nom="non circulaire, autant d’achats"></div></div>
+        <div class="niveau gp_case"><div class="depot" data-niveau="non_plus" data-nom="non circulaire, plus d’achats"></div></div>
+      </div>
+
+      <div class="classement_correction">
+        <p data-scenario="malik"><strong>Malik → circulaire, moins d’achats.</strong> La réparation prolonge l’usage du manteau et évite un achat.</p>
+        <p data-scenario="camille"><strong>Camille → circulaire, autant d’achats.</strong> Le vélo d’occasion remplace un vélo neuf&#8239;: un vélo est acheté dans les deux cas.</p>
+        <p data-scenario="odette"><strong>Odette → circulaire, plus d’achats.</strong> Les lampes circulent, mais personne ne les cherchait&#8239;: ce sont des achats en plus.</p>
+        <p data-scenario="lucas"><strong>Lucas → non circulaire, moins d’achats.</strong> Renoncer à un achat réduit la demande, sans prolonger l’usage d’un objet.</p>
+        <p data-scenario="bastien"><strong>Bastien → non circulaire, plus d’achats.</strong> La perceuse neuve s’ajoute à celle qui fonctionne déjà.</p>
+        <p class="tout_juste" hidden><strong>Tout est juste, bravo&#8239;!</strong></p>
+      </div>
+
+    </div>
+
+    <aside class="rappel_fin" id="berny_correction" role="status" hidden>
+      <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+      <div>
+        <p>Et la case vide&#8239;? <br>C’est le remplacement classique&#8239;: <br>du neuf qui remplace du neuf.</p>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- ================= SYNTHÈSE (après « passer à la suite ») ================= -->
+  <div class="partie_activite cache" id="synthese" data-centrer>
+
+    <div class="conclusion conclusion_activite">
+      <span class="pastille_conclusion">conclusion</span>
+      <p><strong>Responsable</strong>&#8239;: on tient compte des conséquences de ses choix. <strong>Durable</strong>&#8239;: on répond aux besoins en limitant les impacts sur l’ensemble du cycle de vie.</p>
+      <p><strong>Circulaire</strong>&#8239;: on prolonge l’usage des objets ou on récupère leurs matériaux. <strong>Sobre</strong>&#8239;: on répond au besoin en réduisant la demande de biens ou de ressources, comme avec le prêt de la ponceuse.</p>
+      <p>Une pratique circulaire peut augmenter les quantités achetées.</p>
+      <p>On compare des services rendus sur une même période&#8239;: c’est l’unité fonctionnelle.</p>
+    </div>
+
+    <div class="conteneur_suite">
+      <button type="button" class="bouton_suite" data-fin-activite>passer à l'évaluation</button>
+    </div>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

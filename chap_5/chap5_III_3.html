@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Évaluation : de l’intention à la pratique</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d'accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Intention, contrôle perçu, habitudes… <br>Quatre petites questions pour vérifier que tout est clair&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Évaluation&#8239;: vérifie tes acquis</div>
+
+  <div class="txt_labeur">
+    <p>Quatre questions sur les notions de cette partie. Pour chacune, une seule réponse est juste.</p>
+  </div>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= QCM ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="consigne" id="consigne_partie_1">Coche la bonne réponse pour chaque question.</div>
+
+    <div class="qcm qcm_sans_illus"
+         data-une-reponse
+         data-recentrer
+         data-premiere-etape="#consigne_partie_1"
+         data-texte-correction="correction"
+         data-texte-suite="passer à la suite"
+         data-rappel="#rappel_corrections"
+         data-aide="#aide_correction"
+         data-aide-delai="5000">
+
+      <!-- Question 1 : la norme subjective -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>La pression sociale perçue à propos d’un comportement s’appelle&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>l’attitude</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>la norme subjective</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>le contrôle effectif</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>l’habitude</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>La norme subjective porte sur ce que la personne pense que les autres approuvent ou désapprouvent.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 : le contrôle perçu -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>Odette pense obtenir un rendez-vous de réparation dans la semaine. Cela relève&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>du contrôle effectif</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>de l’attitude</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>du contrôle comportemental perçu</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>de la norme subjective</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>C’est ce qu’Odette croit pouvoir faire. Le délai réel de trois semaines relève, lui, du contrôle effectif.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 : les moments de rupture -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>Les moments de rupture (déménagement, nouvel emploi, naissance)&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>renforcent toujours les habitudes</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>n’ont aucun effet sur les habitudes</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>provoquent toujours une dissonance</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>peuvent fragiliser les habitudes et ouvrir une occasion de changement</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Les changements de contexte défont des routines&#8239;: ce sont des moments favorables pour adopter une nouvelle pratique.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4 : l’intention -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>«&nbsp;Je compte faire réparer mon lave-linge cette semaine&nbsp;» exprime&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>une intention</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>une attitude</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>une norme subjective</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>un contrôle effectif</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>L’intention porte sur une action précise, dans un contexte et une période donnés.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous les questions à revoir pour comprendre tes erreurs&#8239;!</p>
+  </aside>
+
+  <div class="bulle_aide" id="aide_correction" role="status" data-deplacable hidden>
+    <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous chaque question pour découvrir les réponses&#8239;!</p>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

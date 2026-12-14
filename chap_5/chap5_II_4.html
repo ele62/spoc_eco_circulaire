@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation : responsabilité, circularité et sobriété</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d'accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Responsable, circulaire, sobre… <br>Quatre petites questions pour vérifier que tout est clair&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Evaluation&#8239;: vérifie tes acquis</div>
+
+  <div class="txt_labeur">
+    <p>Quatre questions sur les notions de cette partie. Pour chacune, une seule réponse est juste.</p>
+  </div>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= QCM ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="consigne" id="consigne_partie_1">Coche la bonne réponse pour chaque question.</div>
+
+    <div class="qcm qcm_sans_illus"
+         data-une-reponse
+         data-recentrer
+         data-premiere-etape="#consigne_partie_1"
+         data-texte-correction="correction"
+         data-texte-suite="passer à la suite"
+         data-rappel="#rappel_corrections"
+         data-aide="#aide_correction"
+         data-aide-delai="5000">
+
+      <!-- Question 1 : circulaire et sobre -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>Une pratique circulaire est-elle forcément sobre&#8239;?</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>oui, toujours</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>non&#8239;: elle peut s’accompagner d’achats supplémentaires</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>oui, dès qu’il s’agit d’occasion</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>non&#8239;: elle augmente toujours les impacts</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Acheter deux manteaux d’occasion quand on n’en voulait qu’un relève du réemploi, mais pas de la sobriété.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 : le réemploi -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>Le réemploi concerne&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>des déchets retraités en matières</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>l’emprunt d’un objet</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>des produits qui ne sont pas des déchets et sont utilisés de nouveau pour leur usage initial</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>l’incinération des déchets</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Dans le Code de l’environnement, le réemploi porte sur des produits qui ne sont pas des déchets et qui servent de nouveau à leur usage initial. Après le passage au statut de déchet, on parle de réutilisation. Le recyclage retraite des déchets en matières.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 : les motivations -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>Selon Guiot et Roux (2010), «&nbsp;le plaisir de chiner&nbsp;» relève des motivations&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>économiques</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>critiques</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>sociales</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>récréatives</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Les motivations récréatives regroupent le plaisir de chiner, la nostalgie et la recherche d’une pièce originale.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4 : l’unité fonctionnelle -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <p>L’unité fonctionnelle sert à&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>comparer des options qui rendent un service comparable</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>compter le nombre d’objets d’un foyer</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>fixer le prix d’un objet d’occasion</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>classer les freins à l’adoption</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>On compare des services rendus (fonction, quantité, performance, durée), pas des objets.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous les questions à revoir pour comprendre tes erreurs&#8239;!</p>
+  </aside>
+
+  <div class="bulle_aide" id="aide_correction" role="status" data-deplacable hidden>
+    <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous chaque question pour découvrir les réponses&#8239;!</p>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

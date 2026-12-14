@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activité : diagnostiquer un écart</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d’accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Camille voulait acheter d’occasion… <br>et finit avec un manteau neuf. <br>À toi de comprendre pourquoi&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Activité&#8239;: diagnostiquer un écart</div>
+
+  <p class="consigne"><span class="souligne_fin">Partie 1&nbsp;:</span> dans la situation de Camille, surligne l’intention, le contrôle perçu et l’obstacle réel, <br>chacun avec son surligneur.</p>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= PARTIE 1 : SURLIGNER EN TROIS COULEURS ================= -->
+  <div class="partie_activite cache" id="partie_1" data-centrer>
+
+    <div class="surlignage" data-suite-cible="#partie_2" data-delai="3000">
+
+      <div class="surligneurs" role="group" aria-label="choisir un surligneur">
+        <button type="button" class="surligneur" data-couleur="intention" aria-pressed="true">intention</button>
+        <button type="button" class="surligneur" data-couleur="percu" aria-pressed="false">contrôle perçu</button>
+        <button type="button" class="surligneur" data-couleur="obstacle" aria-pressed="false">obstacle réel</button>
+      </div>
+
+      <div class="texte_surligner">
+        <span class="segment">Lundi, Camille annonce&nbsp;:</span>
+        <span class="segment" data-juste="intention">«&nbsp;J’achèterai un manteau d’occasion avant vendredi.&nbsp;»</span>
+        <span class="segment" data-juste="percu">Camille pense pouvoir récupérer le manteau près du campus avant vendredi.</span>
+        <span class="segment" data-juste="obstacle">Mercredi, la vente est annulée.</span>
+        <span class="segment" data-juste="obstacle">Le seul autre modèle repéré arriverait après le premier jour de stage.</span>
+        <span class="segment" id="seg_comportement">Camille commande un manteau neuf.</span>
+      </div>
+
+      <div class="surlignage_corrige" hidden>
+        <p><span class="pastille_couleur intention">intention</span> Acheter un manteau d’occasion avant vendredi. C’est une action précise, avec un délai.</p>
+        <p><span class="pastille_couleur percu">contrôle perçu</span> Camille pense pouvoir récupérer le manteau près du campus. C’est ce que Camille croit pouvoir faire.</p>
+        <p><span class="pastille_couleur obstacle">obstacle réel</span> L’annulation et le délai de livraison. C’est le contrôle effectif qui manque.</p>
+        <p data-si-colorie="#seg_comportement" hidden><strong>Attention&nbsp;:</strong> «&nbsp;Camille commande un manteau neuf&nbsp;» est le comportement final, pas l’obstacle. L’obstacle, c’est ce qui a empêché d’agir comme prévu.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= PARTIE 2 : DEUX QUESTIONS À CHOIX ================= -->
+  <div class="partie_activite cache ecart_avant_grand" id="partie_2" data-centrer>
+
+    <p class="consigne"><span class="souligne_fin">Partie 2&nbsp;:</span> choisis la bonne réponse à chaque question.</p>
+
+    <div class="association association_seule" data-suite-cible="#conclusion_d" data-delai="2500" data-texte-second="vérifier à nouveau">
+      <div class="association_ligne" data-juste="delai">
+        <img src="../dessin/chap_5/camille/camille_manteau.svg" alt="">
+        <div class="association_corps">
+          <p class="association_titre">Qu’est-ce qui explique l’achat neuf de Camille&#8239;?</p>
+          <div class="association_reponse">
+            <div class="choix_capsules" role="radiogroup" aria-label="Qu’est-ce qui explique l’achat neuf de Camille&#8239;?">
+              <label class="capsule_choix"><input type="radio" name="achat_camille" value="avis" data-aide="Rien dans le texte ne montre que Camille a changé d’avis. L’intention n’a pas bougé&#8239;: c’est l’option repérée qui est devenue indisponible à temps."> Camille a changé d’avis sur l’occasion.</label>
+              <label class="capsule_choix"><input type="radio" name="achat_camille" value="delai"> Il n’y avait plus de solution d’occasion dans le délai.</label>
+              <label class="capsule_choix"><input type="radio" name="achat_camille" value="malaise" data-aide="Pour parler de dissonance, il faudrait des indices d’incohérence perçue et d’inconfort chez Camille. Le texte n’en donne pas."> Camille est mal à l’aise d’avoir acheté neuf.</label>
+            </div>
+          </div>
+          <p class="association_aide" hidden>Relis ce qui se passe mercredi.</p>
+          <p class="association_corrige" hidden>La motivation est intacte, mais le contrôle effectif manque&#8239;: l’annulation et le délai de livraison empêchent d’agir comme prévu.</p>
+        </div>
+      </div>
+
+      <div class="association_ligne" data-juste="sans_obstacle">
+        <div class="association_corps">
+          <p class="association_titre">Quelle question poser à Camille pour comprendre le rôle de l’obstacle&#8239;?</p>
+          <div class="association_reponse">
+            <div class="choix_capsules" role="radiogroup" aria-label="Quelle question poser à Camille pour comprendre le rôle de l’obstacle&#8239;?">
+              <label class="capsule_choix"><input type="radio" name="question_camille" value="gout" data-aide="Cette question porte sur l’attitude de Camille, pas sur l’obstacle. Pour éclairer son rôle, on imagine la situation sans lui."> «&nbsp;Est-ce que tu aimes les vêtements d’occasion&#8239;?&nbsp;»</label>
+              <label class="capsule_choix"><input type="radio" name="question_camille" value="sans_obstacle"> «&nbsp;Si un retrait avait été garanti avant vendredi, aurais-tu acheté d’occasion&#8239;?&nbsp;»</label>
+              <label class="capsule_choix"><input type="radio" name="question_camille" value="prix" data-aide="Le prix ne dit rien sur l’obstacle. Pour éclairer son rôle, on imagine la situation sans lui."> «&nbsp;Combien as-tu payé ton manteau neuf&#8239;?&nbsp;»</label>
+            </div>
+          </div>
+          <p class="association_aide" hidden>Imagine la situation sans l’obstacle.</p>
+          <p class="association_corrige" hidden>En imaginant la situation sans l’obstacle, on voit s’il a vraiment empêché l’achat d’occasion.</p>
+        </div>
+      </div>
+
+      <p class="association_message visuellement_cache" role="status"></p>
+    </div>
+  </div>
+
+
+  <!-- ================= CONCLUSION ================= -->
+  <div class="partie_activite cache" id="conclusion_d" data-centrer>
+    <div class="conclusion conclusion_activite">
+      <span class="pastille_conclusion">conclusion</span>
+      <p>Attitude, norme subjective et contrôle perçu forment l’intention. Le contrôle perçu peut aussi aider à prédire le comportement lorsqu’il reflète les possibilités réelles.</p>
+      <p>Le passage à l’acte dépend aussi du contrôle effectif&nbsp;: offre, temps, argent.</p>
+      <p>Les habitudes résistent à l’information&#8239;; les moments de rupture sont favorables au changement.</p>
+      <p>Un achat seul ne permet pas d’inférer une dissonance&nbsp;: il faut des indices d’incohérence perçue et d’inconfort.</p>
+    </div>
+
+    <div class="conteneur_suite">
+      <button type="button" class="bouton_suite" data-fin-activite>passer à l’évaluation</button>
+    </div>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

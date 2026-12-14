@@ -248,10 +248,15 @@ initCerclesFleches();
 initFrises();
 initMontrerEntre();
 initReveler();
+initCartesRetournables();
 initDiscussions();
 initAnimMilieu();
 initDeplacables();
 initCentrerAuScroll();
+initSavais();
+initSurlignage();
+initSchemasRelies();
+initGraphesBascule();
 initAssociations();
 initRelier();
 initFichesRappel();
@@ -1817,6 +1822,22 @@ function initClassement() {
           }
         });
 
+
+
+
+        // data-correction-erreurs : le corrigé ne montre que les situations mal placées
+        if (correction && 'correctionErreurs' in classement.dataset) {
+          const fautes = cartes.filter(c => c.classList.contains('erreur'));
+          correction.querySelectorAll('[data-scenario]').forEach(p => {
+            p.hidden = !fautes.some(c => c.dataset.scenario === p.dataset.scenario);
+          });
+          const toutJuste = correction.querySelector('.tout_juste');
+          if (toutJuste) toutJuste.hidden = fautes.length > 0;
+        }
+        // data-bulle-correction : une bulle (Berny) apparaît avec la correction
+        const bulleCorrection = classement.dataset.bulleCorrection && document.querySelector(classement.dataset.bulleCorrection);
+        if (bulleCorrection) setTimeout(() => { bulleCorrection.hidden = false; }, 1200);
+
         if (deplacer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           cartes.forEach(carte => {
             const avant = departs.get(carte);
@@ -1842,6 +1863,8 @@ function initClassement() {
 
       if (etape === 'correction') {
         etape = 'fini';
+                const bulle = classement.dataset.bulleCorrection && document.querySelector(classement.dataset.bulleCorrection);
+        if (bulle) bulle.hidden = true;
         const cible = classement.dataset.suiteCible && document.querySelector(classement.dataset.suiteCible);
 
         if (cible) {
@@ -2461,6 +2484,153 @@ function initDiscussions() {
   });
 }
 
+
+// ---------- Surlignage en plusieurs couleurs (.surlignage) ----------
+// <div class="surlignage" data-suite-cible="#suite"> > .surligneurs > button.surligneur[data-couleur]
+//   + .texte_surligner > span.segment[data-juste="couleur"] (sans data-juste : ne doit pas être surligné)
+//   + .surlignage_corrige[hidden] (ses [data-si-colorie="#id"] n'apparaissent que si ce segment a été surligné)
+// On surligne en sélectionnant le texte à la souris : chaque passage touché prend la couleur du surligneur.
+// Un clic sur un passage surligné de la même couleur l'efface. Au clavier : Tab jusqu'au passage, puis Entrée.
+// « vérifier » apparaît quand chaque couleur a servi ; la correction remet les bonnes couleurs et souligne les erreurs.
+function initSurlignage() {
+  document.querySelectorAll('.surlignage').forEach(bloc => {
+    const outils = [...bloc.querySelectorAll('.surligneur')];
+    const texte = bloc.querySelector('.texte_surligner');
+    const segments = [...bloc.querySelectorAll('.segment')];
+    const corrige = bloc.querySelector('.surlignage_corrige');
+    let couleur = outils[0]?.dataset.couleur;
+    let fini = false;
+    let dernierSurlignage = 0;
+    if (texte) texte.dataset.outil = couleur;
+
+    const pied = document.createElement('div');
+    pied.className = 'qcm_pied';
+    pied.hidden = true;
+    pied.innerHTML = '<button class="qcm_verifier" type="button">vérifier</button>';
+    document.body.appendChild(pied);
+
+    outils.forEach(o => o.addEventListener('click', () => {
+      couleur = o.dataset.couleur;
+      if (texte) texte.dataset.outil = couleur;
+      outils.forEach(x => x.setAttribute('aria-pressed', x === o));
+    }));
+
+    function peindre(seg, valeur) {
+      if (valeur) seg.dataset.couleur = valeur;
+      else delete seg.dataset.couleur;
+      seg.setAttribute('aria-label', seg.textContent.trim() + (valeur ? ' (surligné : ' + valeur + ')' : ''));
+      pied.hidden = !outils.every(o => segments.some(s => s.dataset.couleur === o.dataset.couleur));
+    }
+
+    // sélection à la souris : tous les passages touchés prennent la couleur
+    texte?.addEventListener('pointerup', () => {
+      if (fini) return;
+      const sel = getSelection();
+      if (!sel || sel.isCollapsed || !texte.contains(sel.anchorNode)) return;
+      // un passage compte s'il est vraiment sélectionné (quelques lettres au moins), pas juste effleuré
+      const choix = sel.getRangeAt(0);
+      const touches = segments.filter(s => {
+        const zone = document.createRange();
+        zone.selectNodeContents(s);
+        if (choix.compareBoundaryPoints(Range.END_TO_START, zone) >= 0 || choix.compareBoundaryPoints(Range.START_TO_END, zone) <= 0) return false;
+        const commun = zone.cloneRange();
+        if (choix.compareBoundaryPoints(Range.START_TO_START, zone) > 0) commun.setStart(choix.startContainer, choix.startOffset);
+        if (choix.compareBoundaryPoints(Range.END_TO_END, zone) < 0) commun.setEnd(choix.endContainer, choix.endOffset);
+        return commun.toString().trim().length >= Math.min(4, s.textContent.trim().length);
+      });
+      touches.forEach(s => peindre(s, couleur));
+      if (touches.length) dernierSurlignage = performance.now();
+      sel.removeAllRanges();
+    });
+
+    segments.forEach(seg => {
+      seg.tabIndex = 0;
+      seg.setAttribute('role', 'button');
+      const basculer = () => {
+        if (fini || performance.now() - dernierSurlignage < 300) return;
+        peindre(seg, seg.dataset.couleur === couleur ? '' : couleur);
+      };
+      seg.addEventListener('click', basculer);
+      seg.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); }
+      });
+    });
+
+    pied.querySelector('button').addEventListener('click', () => {
+      fini = true;
+      bloc.classList.add('corrige');
+      corrige?.querySelectorAll('[data-si-colorie]').forEach(p => {
+        p.hidden = !bloc.querySelector(p.dataset.siColorie)?.dataset.couleur;
+      });
+      const nomDe = c => outils.find(o => o.dataset.couleur === c)?.textContent.trim() || c;
+      let erreurs = 0;
+      segments.forEach(seg => {
+        const juste = seg.dataset.juste || '';
+        const choisi = seg.dataset.couleur || '';
+        seg.classList.add(choisi === juste ? 'bon' : 'faux');
+        seg.tabIndex = -1;
+        if (juste) seg.dataset.couleur = juste;
+        else delete seg.dataset.couleur;
+        // une étiquette rouge juste après chaque passage mal surligné : ce qu'il fallait faire
+        if (choisi !== juste) {
+          erreurs++;
+          const etiquette = document.createElement('span');
+          etiquette.className = 'etiquette_correction';
+          etiquette.textContent = juste ? '→ ' + nomDe(juste) : 'à ne pas surligner';
+          seg.after(etiquette);
+        }
+      });
+      const bilan = document.createElement('p');
+      bilan.className = 'surlignage_bilan';
+      bilan.textContent = erreurs
+        ? (erreurs === 1 ? 'Un passage est à revoir' : erreurs + ' passages sont à revoir') + '\u202f: la bonne couleur est remise, et l’étiquette rouge dit ce qu’il fallait faire.'
+        : 'Tout est juste, bravo\u202f!';
+      texte?.after(bilan);
+      outils.forEach(o => { o.disabled = true; });
+      if (corrige) corrige.hidden = false;
+      pied.remove();
+      const suite = document.querySelector(bloc.dataset.suiteCible);
+      if (suite) setTimeout(() => afficherPartie(suite), Number(bloc.dataset.delai) || 1500);
+    });
+  });
+}
+
+// ---------- Schéma relié ([data-schema-relie]) : flèches et traits entre ses éléments ----------
+// <svg class="schema_traits"> contient des <path data-de="#a" data-vers="#b"> : chaque trait va du bord de #a au bord de #b
+// (horizontal ou vertical selon leur position). Les éléments cachés n'ont pas de trait. Redessiné quand le schéma change de taille.
+function initSchemasRelies() {
+  document.querySelectorAll('[data-schema-relie]').forEach(schema => {
+    const traits = [...schema.querySelectorAll('.schema_traits [data-de]')];
+    function dessiner() {
+      const z = schema.getBoundingClientRect();
+      traits.forEach(trait => {
+        const a = schema.querySelector(trait.dataset.de);
+        const b = schema.querySelector(trait.dataset.vers);
+        if (!a?.offsetParent || !b?.offsetParent) { trait.setAttribute('d', ''); return; }
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        const ax = (ra.left + ra.right) / 2 - z.left, ay = (ra.top + ra.bottom) / 2 - z.top;
+        const bx = (rb.left + rb.right) / 2 - z.left, by = (rb.top + rb.bottom) / 2 - z.top;
+        let d;
+        if (Math.abs(bx - ax) > Math.abs(by - ay)) {
+          const versDroite = bx > ax;
+          d = `M${(versDroite ? ra.right : ra.left) - z.left} ${ay} L${(versDroite ? rb.left : rb.right) - z.left} ${by}`;
+        } else {
+          const versBas = by > ay;
+          d = `M${ax} ${(versBas ? ra.bottom : ra.top) - z.top} L${bx} ${(versBas ? rb.top : rb.bottom) - z.top}`;
+        }
+        trait.setAttribute('d', d);
+      });
+    }
+    new ResizeObserver(dessiner).observe(schema);
+    window.addEventListener('resize', dessiner);
+    dessiner();
+  });
+}
+
+
+
+
+
 function initAssociations() {
   // un « champ » est soit un <select>, soit un groupe de capsules à cocher (.choix_capsules avec des boutons radio)
   const estMenu   = c => c.tagName === 'SELECT';
@@ -2554,6 +2724,122 @@ function initAssociations() {
     }
   });
 }
+
+
+
+// ---------- Cartes à retourner (.cartes_retournables) ----------
+// chaque .carte_retournable se retourne au clic (recto .carte_recto, verso .carte_verso) ;
+// quand toutes sont retournées : « passer à la suite » apparaît, et data-montrer (ex. une bulle de Berny) aussi
+function initCartesRetournables() {
+  document.querySelectorAll('.cartes_retournables').forEach(groupe => {
+    const cartes = [...groupe.querySelectorAll('.carte_retournable')];
+    let fini = false;
+
+    cartes.forEach(carte => {
+      const recto = carte.querySelector('.carte_recto');
+      const verso = carte.querySelector('.carte_verso');
+      const regler = () => {
+        const retournee = carte.classList.contains('retournee');
+        carte.setAttribute('aria-pressed', retournee);
+        recto?.setAttribute('aria-hidden', retournee);
+        verso?.setAttribute('aria-hidden', !retournee);
+      };
+      regler();
+
+      carte.addEventListener('click', () => {
+        carte.classList.toggle('retournee');
+        carte.dataset.vue = '1';
+        regler();
+        if (fini || !cartes.every(c => c.dataset.vue)) return;
+        fini = true;
+        setTimeout(() => {
+          afficherSuite();
+          const bulle = groupe.dataset.montrer && document.querySelector(groupe.dataset.montrer);
+          if (bulle) bulle.hidden = false;
+        }, Number(groupe.dataset.delai) || 1200);
+      });
+    });
+  });
+}
+
+
+// ---------- Pour aller plus loin (.savais) : le bouton rond + agrandit la boîte en douceur et montre le texte ----------
+function initSavais() {
+  const lent = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.savais').forEach(boite => {
+    const bouton = boite.querySelector('.savais_bouton');
+    const contenu = boite.querySelector('.savais_contenu');
+    if (!bouton || !contenu) return;
+    let enCours = false;
+
+    // passe la boîte de sa taille actuelle à sa nouvelle taille, sans saut
+    function grandir(changer, puis) {
+      const avant = boite.getBoundingClientRect();
+      changer();
+      const apres = boite.getBoundingClientRect();
+      boite.style.overflow = 'hidden';
+      boite.style.width = avant.width + 'px';
+      boite.style.height = avant.height + 'px';
+      void boite.offsetWidth;
+      boite.style.transition = 'width .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1), border-radius .45s ease';
+      boite.style.width = apres.width + 'px';
+      boite.style.height = apres.height + 'px';
+      setTimeout(() => {
+        boite.style.width = boite.style.height = boite.style.overflow = boite.style.transition = '';
+        puis?.();
+      }, 470);
+    }
+
+    bouton.addEventListener('click', () => {
+      if (enCours) return;
+      const ouvrir = contenu.hidden;
+      bouton.setAttribute('aria-expanded', ouvrir);
+
+      if (!lent()) {
+        contenu.hidden = !ouvrir;
+        boite.classList.toggle('ouvert', ouvrir);
+        return;
+      }
+      enCours = true;
+      if (ouvrir) {
+        contenu.style.opacity = '0';
+        grandir(() => { contenu.hidden = false; boite.classList.add('ouvert'); }, () => {
+          contenu.style.opacity = '';
+          enCours = false;
+        });
+      } else {
+        contenu.style.opacity = '0';                 // le texte s'efface, puis la boîte rétrécit
+        setTimeout(() => grandir(() => { contenu.hidden = true; boite.classList.remove('ouvert'); }, () => {
+          contenu.style.opacity = '';
+          enCours = false;
+        }), 250);
+      }
+    });
+  });
+}
+
+
+// ---------- Graphique à options (.graphe_bascule) ----------
+// les boutons .gb_option[data-option] changent l'option active : chaque .gb_barre prend la hauteur
+// donnée par son attribut data-<option> (en %), et seuls les textes [data-option] de l'option active restent visibles
+function initGraphesBascule() {
+  document.querySelectorAll('.graphe_bascule').forEach(graphe => {
+    const boutons = [...graphe.querySelectorAll('.gb_option')];
+    function choisir(option) {
+      graphe.dataset.actif = option;
+      boutons.forEach(b => b.setAttribute('aria-pressed', b.dataset.option === option));
+      graphe.querySelectorAll('.gb_colonne').forEach(col => {
+        const h = (col.querySelector('.gb_barre')?.dataset[option] || 0) + '%';
+        col.style.setProperty('--hauteur', h);
+        col.querySelectorAll('[data-option]').forEach(el => { el.hidden = el.dataset.option !== option; });
+      });
+    }
+    boutons.forEach(b => b.addEventListener('click', () => choisir(b.dataset.option)));
+    // au chargement, les barres montent depuis zéro
+    requestAnimationFrame(() => requestAnimationFrame(() => choisir(graphe.dataset.actif || boutons[0]?.dataset.option)));
+  });
+}
+
 
 
 // après « vérifier » : la page se centre sur tout l'exercice (consigne comprise), pas sur une seule ligne
